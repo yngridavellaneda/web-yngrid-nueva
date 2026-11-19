@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta y cotización · Odigital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F3; --wine:#6B1E2E; --wine-d:#4A1420; --ink:#2A1A1D;
+    --body:#4A3D3F; --muted:#6B5E5F; --gold:#E8B931;
+    --rule:rgba(107,30,46,.32); --rule-soft:rgba(107,30,46,.18);
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 clamp(22px,6vw,72px)}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+  .bar{display:flex;justify-content:space-between;gap:16px;padding:28px 0 18px;border-bottom:1px solid var(--rule);color:var(--wine)}
+  .accent{width:56px;height:3px;background:var(--gold);border:0;margin:0}
+  h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;text-wrap:balance}
+  em{font-style:italic}
+
+  /* Hero */
+  .hero{min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:center;gap:28px;padding:72px 0}
+  .hero .eyebrow{color:var(--muted)}
+  .hero h1{font-size:clamp(64px,13vw,136px);line-height:.92;letter-spacing:-.02em;color:var(--wine)}
+  .for{display:flex;align-items:center;gap:20px;font-family:var(--serif);font-style:italic;font-size:clamp(26px,4vw,36px)}
+  .lead{max-width:520px;font-size:17px;line-height:1.7;color:var(--body);margin:0}
+  .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule);padding-top:22px;margin-top:24px}
+  .meta div{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;font-weight:400}
+  .meta .eyebrow{color:var(--wine)}
+  .meta small{color:var(--muted);font-size:14px;font-weight:300}
+
+  /* Sections */
+  section{padding:96px 0 0}
+  .head{display:flex;flex-direction:column;gap:16px;margin-bottom:40px}
+  .head h2{font-size:clamp(44px,7vw,64px);line-height:1;color:var(--wine)}
+  .head p{max-width:540px;margin:0;font-size:17px;line-height:1.65;color:var(--body)}
+
+  .svc{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:48px;border-top:1px solid var(--rule);padding:34px 0 40px}
+  .svc .title{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+  .num{font-family:var(--serif);font-style:italic;font-size:32px;color:var(--wine)}
+  .svc h3{font-size:clamp(32px,4.5vw,40px);line-height:1.1;font-weight:400}
+  .svc p{margin:0 0 16px;font-size:17px;line-height:1.65;color:var(--body)}
+  .svc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:var(--body)}
+  .svc li::before{content:"— ";color:var(--wine)}
+  .side{display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--rule-soft);padding-left:26px}
+  .side div{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:400}
+  .side .eyebrow{color:var(--muted)}
+  .price{font-family:var(--serif);font-size:46px;line-height:1;color:var(--wine);font-weight:400}
+  .side small{font-size:13px;color:var(--muted);font-weight:300}
+
+  /* Summary */
+  .rows{font-size:16px;font-weight:400}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--rule-soft)}
+  .row:first-child{border-top-color:var(--rule)}
+  .row.total{color:var(--muted);border-top-color:var(--rule);border-bottom:1px solid var(--rule)}
+  .pack{margin-top:44px;background:var(--wine);color:var(--paper);padding:clamp(32px,5vw,52px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+  .pack .eyebrow{color:var(--gold)}
+  .pack .t{font-family:var(--serif);font-style:italic;font-size:clamp(28px,4vw,36px);line-height:1.2;margin:12px 0 10px}
+  .pack p{margin:0;font-size:15px;line-height:1.6}
+  .pack .big{font-family:var(--serif);font-weight:300;font-size:clamp(60px,10vw,88px);line-height:1;white-space:nowrap}
+
+  /* Ideas */
+  .ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:28px}
+  .idea{border-top:1px solid var(--rule);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+  .idea h3{font-size:27px;color:var(--wine);font-weight:400}
+  .idea p{margin:0;font-size:15px;line-height:1.6;color:var(--body)}
+
+  .terms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:12px;font-size:15px;line-height:1.6;color:var(--body)}
+  .terms li::before{content:"— ";color:var(--wine)}
+
+  .close{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:110px 0 48px}
+  .close h2{font-style:italic;font-size:clamp(44px,7vw,60px);line-height:1.05;color:var(--wine)}
+  .sign{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:16px;font-weight:400}
+  .sign small{color:var(--muted);font-size:14px;font-weight:300}
+  footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule-soft);padding:18px 0 40px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:680px){
+    .meta{grid-template-columns:1fr;gap:20px}
+    .svc{grid-template-columns:1fr;gap:26px}
+    .side{border-left:0;padding-left:0;border-top:1px solid var(--rule-soft);padding-top:22px;flex-direction:row;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+    .pack{grid-template-columns:1fr}
+    .ideas,.terms{grid-template-columns:1fr}
+    .sign{align-items:flex-start}
+    section{padding-top:72px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar eyebrow"><span>Yngrid Avellaneda</span><span>Propuesta N.º 001</span></header>
+
+  <div class="hero">
+    <span class="eyebrow reveal">Diseño · Contenido · Estrategia</span>
+    <h1 class="reveal">Propuesta<br><em>&amp; cotización</em></h1>
+    <div class="for reveal"><hr class="accent"><span>para Odigital</span></div>
+    <p class="lead reveal">Un kit de bienvenida, un catálogo de servicios y un plan de contenido para que cada cliente sepa qué pedir, vea todo lo que hacen y los encuentre activos en redes.</p>
+    <div class="meta reveal">
+      <div><span class="eyebrow">Para</span>Odigital<small>Producción gráfica e imprenta · Lima</small></div>
+      <div><span class="eyebrow">Por</span>Yngrid Avellaneda<small>Diseño y dirección creativa</small></div>
+      <div><span class="eyebrow">Fecha</span>18 de noviembre, 2026<small>Vigencia: 15 días</small></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="head reveal">
+      <hr class="accent">
+      <h2>Lo que <em>vamos a crear</em></h2>
+      <p>Todo se diseña sobre la identidad que Odigital ya tiene, con su amarillo, naranja y morado y el estilo de sus piezas actuales.</p>
+    </div>
+
+    <article class="svc reveal">
+      <div>
+        <div class="title"><span class="num">01</span><h3>Kit de bienvenida</h3></div>
+        <p>Seis gráficas, una por servicio, que le dicen al cliente qué datos tiene que enviar para cotizar desde el primer mensaje.</p>
+        <ul>
+          <li>Stickers de producto · viniles e instalaciones · etiquetas escolares</li>
+          <li>Flyers · merch · tarjetas y papelería</li>
+          <li>Formato vertical para respuestas rápidas en WhatsApp Business e Instagram</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div><span class="eyebrow">Entrega</span>5 días hábiles</div>
+        <div><span class="eyebrow">Inversión</span><span class="price">S/ 320</span></div>
+      </div>
+    </article>
+
+    <article class="svc reveal">
+      <div>
+        <div class="title"><span class="num">02</span><h3>Catálogo de servicios</h3></div>
+        <p>Una pieza para mostrar todo lo que Odigital hace, lista para enviar por WhatsApp o imprimir.</p>
+        <ul>
+          <li>Portada y hasta 10 servicios, una página cada uno</li>
+          <li>Foto, para qué sirve, precio desde y tiempo de entrega</li>
+          <li>Página de cómo cotizar y contacto</li>
+          <li>PDF liviano para WhatsApp y PDF para imprenta</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div><span class="eyebrow">Entrega</span>7 a 10 días hábiles</div>
+        <div><span class="eyebrow">Inversión</span><span class="price">S/ 650</span><small>Página adicional: S/ 50</small></div>
+      </div>
+    </article>
+
+    <article class="svc reveal">
+      <div>
+        <div class="title"><span class="num">03</span><h3>Plan de contenido</h3></div>
+        <p>Una guía clara de qué publicar en posts y reels para que la cuenta se mantenga activa y muestre el oficio de la imprenta.</p>
+        <ul>
+          <li>Pilares de contenido de la marca</li>
+          <li>12 ideas de publicaciones desarrolladas</li>
+          <li>4 guiones de reels</li>
+          <li>Calendario con las fechas clave del año</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div><span class="eyebrow">Entrega</span>5 días hábiles</div>
+        <div><span class="eyebrow">Inversión</span><span class="price">S/ 300</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="head reveal">
+      <hr class="accent">
+      <h2>Resumen <em>de inversión</em></h2>
+    </div>
+    <div class="rows reveal">
+      <div class="row"><span>01 · Kit de bienvenida</span><span>S/ 320</span></div>
+      <div class="row"><span>02 · Catálogo de servicios</span><span>S/ 650</span></div>
+      <div class="row"><span>03 · Plan de contenido</span><span>S/ 300</span></div>
+      <div class="row total"><span>Total por separado</span><span>S/ 1,270</span></div>
+    </div>
+    <div class="pack reveal">
+      <div>
+        <span class="eyebrow">Paquete completo</span>
+        <div class="t">Los tres servicios juntos</div>
+        <p>Entrega total en 2 a 3 semanas. Ahorro de S/ 170.</p>
+      </div>
+      <span class="big">S/ 1,100</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="head reveal">
+      <hr class="accent">
+      <h2>Ideas <em>para crecer</em></h2>
+    </div>
+    <div class="ideas">
+      <div class="idea reveal"><h3>Reels de proceso</h3><p>La impresora sacando el vinil, el corte de stickers, una instalación en vitrina.</p></div>
+      <div class="idea reveal"><h3>Antes y después</h3><p>El espacio vacío y luego con el vinil, la señalética o el letrero instalado.</p></div>
+      <div class="idea reveal"><h3>Calendario de temporadas</h3><p>Etiquetas escolares, Día de la Madre, Fiestas Patrias y adornos para Navidad.</p></div>
+      <div class="idea reveal"><h3>Pack emprendedor</h3><p>Stickers, tarjetas y bolsas con logo en un solo combo para marcas nuevas.</p></div>
+      <div class="idea reveal"><h3>Formulario de cotización</h3><p>En el Linktree, para que cada pedido llegue con sus datos completos.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head reveal"><h2>Condiciones</h2></div>
+    <ul class="terms reveal">
+      <li>50% de adelanto y 50% contra entrega.</li>
+      <li>2 rondas de cambios por pieza incluidas.</li>
+      <li>Odigital entrega fotos, logos en alta y precios.</li>
+      <li>Los plazos corren desde el adelanto y el material.</li>
+      <li>Archivos finales en alta calidad, PDF y PNG.</li>
+      <li>Vigencia de esta propuesta: 15 días.</li>
+    </ul>
+  </section>
+
+  <div class="close reveal">
+    <h2>Gracias por<br>la confianza.</h2>
+    <div class="sign"><hr class="accent"><span>Yngrid Avellaneda</span><small>Diseño y dirección creativa · Lima</small></div>
+  </div>
+  <footer><span>YNGRID AVELLANEDA</span><span>PROPUESTA PARA ODIGITAL · 2026</span></footer>
+</div>
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
