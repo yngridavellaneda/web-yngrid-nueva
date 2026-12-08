@@ -255,7 +255,7 @@ footer .wave{color:var(--yellow)}
     <p class="idea-quote">Ha viajado por el mundo, entrena todos los días y está "en definición"… pero en El Taller <mark>siempre termina pidiendo lo de siempre.</mark></p>
     <div class="pillars">
       <div class="pillar"><h4>Un personaje fijo</h4><p>Anggelo es el cliente de siempre. El público lo conoce y vuelve a verlo cada semana, como en una serie.</p></div>
-      <div class="pillar"><h4>Poco texto, mucha mirada</h4><p>Dos o tres líneas por capítulo, de 2 a 5 palabras. El humor y el romance van en las caras, las pausas y la música.</p></div>
+      <div class="pillar"><h4>Poco texto, mucha mirada</h4><p>Dos o tres líneas cortas por capítulo, dichas como se habla en Lima, sin frases armadas. El humor y el romance van en las caras, las pausas y la música.</p></div>
       <div class="pillar"><h4>Un día completo</h4><p>Mañana, mediodía, tarde y noche. Cada capítulo muestra otro momento de El Taller y otro producto: café, postre, pizza y coctel.</p></div>
     </div>
   </div>
@@ -372,8 +372,8 @@ footer .wave{color:var(--yellow)}
     <div class="copies">
       <div class="cp"><small>Cap. 1</small><p>“Estaba en definición. Estaba.”</p></div>
       <div class="cp"><small>Cap. 2</small><p>“Todos preguntan por Samantha.”</p></div>
-      <div class="cp"><small>Cap. 3</small><p>“Uno viaja para darse cuenta de dónde quiere volver.”</p></div>
-      <div class="cp"><small>Cap. 4</small><p>“Lo mismo, por favor.”</p></div>
+      <div class="cp"><small>Cap. 3</small><p>“Fui hasta Roma y igual volví acá.”</p></div>
+      <div class="cp"><small>Cap. 4</small><p>“Que sean dos.”</p></div>
     </div>
     <div class="specs">
       <span>9:16 vertical</span><span>Exportado a la resolución original</span><span>Subtítulos en azul y amarillo de la marca</span><span>Mismo tema musical en cada cierre</span>
@@ -413,13 +413,13 @@ const chapters=[
   product:'Vaso ilustrado + cajita de postre', mood:'Música suave de mañana',
   scenes:[
    ['General desde la vereda','Anggelo llega con ropa de gym, toalla al hombro y botella de agua. Entra al local.',null,'Música suave de mañana',4],
-   ['Medio, detrás de la barra','Se apoya en la barra, seguro de sí mismo.',['Anggelo','Un americano. Estoy en definición.'],null,4],
-   ['Primer plano · barista','Lo mira. No le cree.',['Barista','Claro.'],null,2],
+   ['Medio, detrás de la barra','Se apoya en la barra, seguro de sí mismo.',['Anggelo','Un americanito nomás, que estoy en definición.'],null,4],
+   ['Primer plano · barista','Lo mira. No le cree.',['Barista','Ya… claro.'],null,2],
    ['Detalle · vitrina','La barista desliza la mirada hacia los postres.',null,'Silencio',3],
    ['Primer plano · Anggelo','Sigue la mirada. Traga saliva. Mira a otro lado.',null,'Silencio',3],
    ['Detalle · manos','El americano sale de la máquina y cae en el vaso ilustrado.',null,'Sonido de la cafetera',4],
    ['Medio','Paga, toma el café y sale.',null,'—',3],
-   ['Cierre a cámara · vereda','Camina hacia la cámara con el café adelante. Al inclinarse se ve la cajita de postre escondida detrás de la espalda.',['A cámara','No le digan a mi coach.'],null,12,true]
+   ['Cierre a cámara · vereda','Camina hacia la cámara con el café adelante. Al inclinarse se ve la cajita de postre escondida detrás de la espalda.',['A cámara','Oye… ni una palabra a mi coach, ¿ya?'],null,12,true]
   ]},
  {id:'cap2',n:'02',time:'Mediodía',title:'¿Quién es Samantha?',tone:'Romance con giro',dark:false,
   log:'Un nombre en la vitrina lo intriga. Cuando descubre quién es Samantha, ya es tarde: se enamoró igual.',
@@ -427,13 +427,13 @@ const chapters=[
   scenes:[
    ['General del salón','Anggelo, de camisa, frente a la vitrina. El local con clientes.',null,'Música romántica lenta',3],
    ['Detalle','La tarjeta con el nombre "Samantha" delante del postre.',null,'—',3],
-   ['Medio · Anggelo','Lee el nombre. Levanta una ceja, intrigado.',['Anggelo','¿Quién es Samantha?'],null,3],
-   ['Medio · Grace','Grace sale de la cocina con el delantal puesto. Sonríe y saca el celular.',['Grace','Mi perrita.'],null,4],
+   ['Medio · Anggelo','Lee el nombre. Levanta una ceja, intrigado.',['Anggelo','Oye, ¿y quién es Samantha?'],null,3],
+   ['Medio · Grace','Grace sale de la cocina con el delantal puesto. Sonríe y saca el celular.',['Grace','Mi perrita, pues.'],null,4],
    ['Detalle · celular','La foto de Samantha, la labradora.',null,'La música se corta de golpe',3],
    ['Primer plano · Anggelo','Cara de "me ganaron". Se ríe.',null,'Silencio',3],
    ['Cenital · mesa','Le sirven el postre. Corta la primera cucharada.',null,'Vuelve la música',4],
-   ['Primer plano','Prueba. Cierra los ojos. Pausa larga.',['Anggelo','Me enamoré igual.'],null,5],
-   ['Cierre a cámara · vereda','Sale con la caja de Samantha en la mano.',['A cámara','Pregunten por ella.'],null,12,true]
+   ['Primer plano','Prueba. Cierra los ojos. Pausa larga.',['Anggelo','Igual me enamoré, ah.'],null,5],
+   ['Cierre a cámara · vereda','Sale con la caja de Samantha en la mano.',['A cámara','Pídanse una Samantha. Después me cuentan.'],null,12,true]
   ],
   note:'Si Grace prefiere no salir, la barista dice la línea y muestra la foto.'},
  {id:'cap3',n:'03',time:'Tarde',title:'Volví',tone:'Su lado viajero',dark:false,
@@ -441,12 +441,12 @@ const chapters=[
   product:'Pizza de masa madre en su caja', mood:'Música que sube con la cocina',
   scenes:[
    ['General desde la vereda','Anggelo llega arrastrando una maleta, con lentes y ropa de avión.',null,'Ruedas de la maleta sobre la vereda',4],
-   ['Medio desde la barra','Entra. La barista ni levanta la vista.',['Barista','¿Lo de siempre?'],null,3],
-   ['Primer plano · Anggelo','Sonríe, cansado y aliviado.',['Anggelo','Lo de siempre.'],null,3],
+   ['Medio desde la barra','Entra. La barista ni levanta la vista.',['Barista','¿Volviste? ¿Lo de siempre?'],null,3],
+   ['Primer plano · Anggelo','Sonríe, cansado y aliviado.',['Anggelo','Obvio.'],null,3],
    ['Detalles · cocina','La pizza sale del horno. Cortes rápidos: masa, queso, pepperoni.',null,'Sonido del horno, la música sube',6],
    ['Detalle','La caja de El Taller se cierra.',null,'Golpe seco de la caja',2],
    ['Medio','Pone la caja encima de la maleta y sale.',null,'—',3],
-   ['Cierre a cámara · vereda','Camina con la maleta y la caja encima. Se inclina hacia el lente.',['A cámara','Roma está bonita. Pero no tiene esto.'],null,12,true]
+   ['Cierre a cámara · vereda','Camina con la maleta y la caja encima. Se inclina hacia el lente.',['A cámara','Fui hasta Roma… y igual vine a parar acá.'],null,12,true]
   ],
   note:'Opcional: abrir con 2 segundos de un clip real de sus viajes (Roma o Grecia) antes del primer plano.'},
  {id:'cap4',n:'04',time:'Noche',title:'Noche 8.0',tone:'Romance lento',dark:true,
@@ -454,13 +454,13 @@ const chapters=[
   product:'Negroni de Grace', mood:'Jazz o R&B lento',
   scenes:[
    ['General · luz cálida','El local de noche, con velas o luz baja. Anggelo, de negro, en la barra.',null,'Música lenta, jazz o R&B',4],
-   ['Medio','Le hace una seña a la barista.',['Anggelo','Un Negroni.'],null,3],
+   ['Medio','Le hace una seña a la barista.',['Anggelo','Un Negroni, porfa.'],null,3],
    ['Detalle','La preparación: el hielo, el higo, el tomillo.',null,'Sonido del hielo',6],
-   ['Medio · otro lado de la barra','Una chica se sienta a dos asientos de él.',['Chica','Lo mismo.'],null,3],
+   ['Medio · otro lado de la barra','Una chica se sienta a dos asientos de él.',['Chica','Que sean dos.'],null,3],
    ['Plano y contraplano','Se miran. Ninguno dice nada.',null,'Solo música',4],
    ['Detalle','Los dos vasos chocan en un brindis.',null,'Clink',2],
    ['Primer plano · barista','Los mira. Media sonrisa. Sigue limpiando un vaso.',null,'—',3],
-   ['Cierre a cámara · vereda de noche','Sale con las luces de la Alameda de fondo. Esta vez sin lentes.',['A cámara','Buenas noches.'],'+ guiño',12,true],
+   ['Cierre a cámara · vereda de noche','Sale con las luces de la Alameda de fondo. Esta vez sin lentes.',['A cámara','Bueno… nos vemos mañana.'],'+ guiño',12,true],
    ['Final','La chica sale detrás de él y cruza el plano. Negro.',null,'Texto: "Continuará…"',3]
   ]}
 ];
