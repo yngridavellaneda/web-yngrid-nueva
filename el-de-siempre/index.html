@@ -72,7 +72,7 @@ section{padding:clamp(64px,10vw,120px) 0}
 /* signature */
 .sig{background:var(--ink);color:#fff}
 .sig .sec-num{color:var(--yellow)}
-.sig-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
+.sig-grid{display:grid;grid-template-columns:1fr;max-width:760px;gap:clamp(32px,5vw,64px);align-items:center}
 @media(max-width:820px){.sig-grid{grid-template-columns:1fr}}
 .sig-lead{font-size:18px;opacity:.85;margin-bottom:28px;max-width:480px}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -273,11 +273,6 @@ footer .wave{color:var(--yellow)}
         <li><div><b>La frase</b><span>Corta, con complicidad. Sonríe.</span></div></li>
         <li><div><b>Sale de cuadro</b><span>Gira y sale por un costado. El plano queda vacío un segundo.</span></div></li>
       </ol>
-    </div>
-    <div class="phone" aria-hidden="true">
-      <div class="door"></div>
-      <div class="fig"><div class="head"></div><div class="body"></div><div class="cup"></div></div>
-      <div class="tag">“No le digan a mi coach.”</div>
     </div>
   </div>
 </section>
