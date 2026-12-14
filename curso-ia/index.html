@@ -181,6 +181,36 @@ section{padding:70px 0}
 .cta::before{width:240px;height:240px;left:-70px;top:-90px}.cta::after{width:180px;height:180px;right:-40px;bottom:-70px}
 footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
 
+
+/* PRICES */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh);display:flex;flex-direction:column;position:relative}
+.price .pn{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.1em;color:var(--vino)}
+.price h3{font-size:26px;margin:6px 0 4px}
+.price .meta{color:var(--mute);font-size:14.5px}
+.price .amt{font:800 44px/1 Fraunces,serif;color:var(--vino);margin:18px 0 4px}
+.price .amt small{font:500 16px "DM Sans";color:var(--mute)}
+.price ul{list-style:none;padding:0;margin:14px 0 20px;flex:1}
+.price li{padding-left:24px;position:relative;margin:7px 0;font-size:15px}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+.price .btn{justify-content:center}
+.price.p1{border-top:8px solid var(--ama)}.price.p2{border-top:8px solid var(--vino-2)}.price.p3{border-top:8px solid var(--vino)}
+.combo{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin-top:18px}
+.price.mid{border:2px dashed var(--vino-2)}
+.price.star{background:var(--vino);color:#fff;box-shadow:0 18px 40px -14px rgba(122,31,61,.55)}
+.price.star .pn{color:var(--ama)}.price.star .meta{color:#f2d9e1}.price.star .amt{color:#fff}.price.star .amt small{color:#f2d9e1}
+.price.star li::before{color:var(--ama)}
+.price.star .btn{background:var(--ama);color:var(--ink)}
+.ribbon{position:absolute;top:-14px;right:22px;background:var(--ama);color:var(--ink);font:800 13px "DM Sans";padding:7px 14px;border-radius:99px;box-shadow:var(--sh)}
+.old{text-decoration:line-through;opacity:.7;font:500 20px "DM Sans";margin-left:8px}
+.pre{margin-top:6px;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.pre b{color:var(--ama)}
+.pnotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.pnote{background:var(--ama-soft);border-radius:18px;padding:18px 20px;font-size:15px}
+.pnote b{display:block;font-size:16px;margin-bottom:4px;color:var(--vino)}
+.pfine{color:var(--mute);font-size:14.5px;margin-top:16px}
+@media (max-width:900px){.prices,.combo,.pnotes{grid-template-columns:1fr}}
+
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.typing i{animation:none}}
@@ -215,6 +245,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
       <a href="#intermedio">Intermedio</a>
       <a href="#avanzado">Avanzado</a>
       <a href="#herramientas">Herramientas</a>
+      <a href="#precios">Precios</a>
     </div>
   </div>
 </nav>
@@ -419,6 +450,58 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
       <div class="tip reveal"><div class="e">🔒</div><h3>Un poquito de cuidado</h3><p>Nunca le pases contraseñas, números de tarjeta ni datos privados de tus clientes.</p></div>
     </div>
     <p style="color:var(--mute);font-size:15px;margin-top:18px">Algunas funciones del nivel avanzado (Proyectos, conectores, agentes, GPTs propios) pueden requerir plan pago, y APIMart funciona con saldo recargado: pagas solo lo que generas. Te aviso antes para que decidas con calma.</p>
+  </div>
+</section>
+
+<section id="precios" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Inversión</span>
+      <h2>Elige tu nivel (o llévatelos todos)</h2>
+      <p>Puedes tomar un solo nivel o el programa completo. Mientras más niveles tomas, menos pagas por clase.</p>
+    </div>
+    <div class="prices">
+      <div class="price p1 reveal">
+        <span class="pn">Nivel 1</span><h3>Básico</h3><span class="meta">4 clases · 6 horas</span>
+        <div class="amt">S/ 220</div>
+        <ul><li>Perderle el miedo a la IA</li><li>La fórmula del buen prompt</li><li>IA para tu día a día</li><li>Archivos, fotos y voz</li></ul>
+        <a class="btn line" href="https://wa.me/51970455039?text=Hola%20Yngrid%2C%20quiero%20inscribirme%20en%20el%20nivel%20B%C3%A1sico%20del%20curso%20IA%20sin%20miedo" target="_blank" rel="noopener">Quiero el Básico</a>
+      </div>
+      <div class="price p2 reveal">
+        <span class="pn">Nivel 2</span><h3>Intermedio</h3><span class="meta">4 clases · 6 horas</span>
+        <div class="amt">S/ 280</div>
+        <ul><li>Prompts avanzados</li><li>Proyectos y memoria</li><li>Investigar y verificar</li><li>Contenido y marketing</li></ul>
+        <a class="btn line" href="https://wa.me/51970455039?text=Hola%20Yngrid%2C%20quiero%20inscribirme%20en%20el%20nivel%20Intermedio%20del%20curso%20IA%20sin%20miedo" target="_blank" rel="noopener">Quiero el Intermedio</a>
+      </div>
+      <div class="price p3 reveal">
+        <span class="pn">Nivel 3</span><h3>Avanzado</h3><span class="meta">5 clases · 7.5 horas</span>
+        <div class="amt">S/ 350</div>
+        <ul><li>Crear sin programar</li><li>Conectar la IA con tus apps</li><li>Tu asistente a medida</li><li>APIMart: imagen y video</li><li>Agentes y proyecto final</li></ul>
+        <a class="btn line" href="https://wa.me/51970455039?text=Hola%20Yngrid%2C%20quiero%20inscribirme%20en%20el%20nivel%20Avanzado%20del%20curso%20IA%20sin%20miedo" target="_blank" rel="noopener">Quiero el Avanzado</a>
+      </div>
+    </div>
+    <div class="combo">
+      <div class="price mid reveal">
+        <span class="pn">Combo</span><h3>Básico + Intermedio</h3><span class="meta">8 clases · 12 horas</span>
+        <div class="amt">S/ 450 <span class="old" style="color:var(--mute)">S/ 500</span></div>
+        <ul><li>Los dos primeros niveles seguidos</li><li>Ideal si estás empezando de cero</li></ul>
+        <a class="btn line" href="https://wa.me/51970455039?text=Hola%20Yngrid%2C%20quiero%20inscribirme%20en%20el%20combo%20B%C3%A1sico%20%2B%20Intermedio%20del%20curso%20IA%20sin%20miedo" target="_blank" rel="noopener">Quiero el combo</a>
+      </div>
+      <div class="price star reveal">
+        <span class="ribbon">★ Mejor precio · ahorras S/ 200</span>
+        <span class="pn">Programa completo</span><h3>IA sin miedo, de cero a avanzado</h3><span class="meta">13 clases · 19.5 horas · 3 niveles</span>
+        <div class="amt">S/ 650 <span class="old">S/ 850</span></div>
+        <div class="pre"><b>Preventa:</b> S/ 590 para las primeras personas que se inscriban. ¡Cupos limitados!</div>
+        <ul><li>Los 3 niveles completos, incluida la clase de APIMart</li><li>Paga en 2 cuotas de S/ 325</li><li>Proyecto final con devolución personalizada</li></ul>
+        <a class="btn " href="https://wa.me/51970455039?text=Hola%20Yngrid%2C%20quiero%20inscribirme%20en%20el%20Programa%20completo%20del%20curso%20IA%20sin%20miedo" target="_blank" rel="noopener">Quiero el programa completo →</a>
+      </div>
+    </div>
+    <div class="pnotes">
+      <div class="pnote reveal"><b>💳 En cuotas</b>El programa completo se puede pagar en 2 cuotas de S/ 325.</div>
+      <div class="pnote reveal"><b>⬆️ ¿Empezaste por el Básico?</b>Pásate al programa completo y te descontamos lo que ya pagaste: solo completas S/ 430.</div>
+      <div class="pnote reveal"><b>🧾 No incluye</b>Planes pagos de Claude o ChatGPT ni saldo de APIMart. Para el nivel avanzado, cada alumno usa sus propias cuentas.</div>
+    </div>
+    <p class="pfine">Precios en soles. Escríbeme por WhatsApp para fechas, horarios y separar tu cupo.</p>
   </div>
 </section>
 
