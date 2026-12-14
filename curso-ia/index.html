@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA sin miedo · Claude y ChatGPT en 12 clases · Yngrid Avellaneda</title>
+<meta name="description" content="Programa de 12 clases para aprender a usar Claude y ChatGPT: 4 básicas, 4 intermedias y 4 avanzadas, con ejemplos claros y práctica real.">
+<meta property="og:title" content="IA sin miedo · Claude y ChatGPT en 12 clases">
+<meta property="og:description" content="De “no sé ni qué preguntarle” a tener tu propio asistente. 3 niveles, 12 clases, ejemplos reales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --vino:#7a1f3d; --vino-2:#9c2b50; --vino-soft:#f6e3e9;
+  --ama:#f6c437; --ama-2:#ffd95e; --ama-soft:#fff4cf;
+  --crema:#fffaf2; --blanco:#ffffff; --ink:#2b1720; --mute:#6f5a62; --line:#efe2d9;
+  --verde:#2f9e7a; --verde-soft:#e2f4ec; --cielo:#e7f0ff; --azul:#3767c8;
+  --r:22px; --sh:0 10px 30px -12px rgba(122,31,61,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:var(--vino)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--vino)}
+mark{background:linear-gradient(transparent 55%,var(--ama-2) 55%);color:inherit;padding:0 .1em}
+
+/* NAV */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{white-space:nowrap;flex:none;font-family:Fraunces,serif;font-weight:800;font-size:20px;color:var(--vino);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{width:28px;height:28px;border-radius:9px;background:var(--ama);display:grid;place-items:center;font-size:15px}
+.pills{margin-left:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.pills a{white-space:nowrap;text-decoration:none;font-weight:500;font-size:14px;padding:7px 13px;border-radius:99px;color:var(--ink)}
+.pills a:hover{background:var(--vino-soft)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800;color:var(--vino)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--ink)}
+.hero p.lead{font-size:20px;color:var(--mute);max-width:34ch;margin:22px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--blanco);border:1.5px solid var(--line);padding:8px 14px;border-radius:99px;font-weight:500;font-size:15px}
+.chip b{color:var(--vino)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.vino{background:var(--vino);color:#fff;box-shadow:var(--sh)}
+.btn.line{border:2px solid var(--vino);color:var(--vino)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}
+.b1{width:420px;height:420px;background:var(--ama-soft);right:-120px;top:-80px}
+.b2{width:260px;height:260px;background:var(--vino-soft);left:-90px;bottom:-60px}
+.chatart{position:relative}
+.bubble{background:var(--blanco);border-radius:20px;padding:14px 18px;box-shadow:var(--sh);font-size:15px;max-width:300px;position:relative}
+.bubble.you{margin-left:auto;background:var(--vino);color:#fff;border-bottom-right-radius:6px}
+.bubble.ai{border-bottom-left-radius:6px}
+.bubble + .bubble{margin-top:14px}
+.bubble small{display:block;font-weight:700;font-size:12px;opacity:.7;margin-bottom:4px}
+.spark{position:absolute;width:64px;height:64px;right:10px;top:-38px}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--vino);opacity:.35;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:1}}
+
+section{padding:70px 0}
+.head{max-width:680px;margin-bottom:36px}
+.head h2{font-size:clamp(32px,4.2vw,48px);color:var(--ink);margin-top:8px}
+.head p{color:var(--mute);font-size:18px;margin:12px 0 0}
+
+/* PATH */
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.step{background:var(--blanco);border-radius:var(--r);padding:26px;box-shadow:var(--sh);position:relative;text-decoration:none;color:inherit;transition:transform .2s}
+.step:hover{transform:translateY(-4px)}
+.step .lvl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.bars{display:flex;gap:3px;align-items:flex-end}
+.bars i{width:7px;border-radius:3px;background:var(--line)}
+.bars i:nth-child(1){height:10px}.bars i:nth-child(2){height:16px}.bars i:nth-child(3){height:22px}
+.step h3{font-size:28px;margin:14px 0 8px}
+.step p{margin:0;color:var(--mute)}
+.step .cl{margin-top:16px;font-size:14px;font-weight:700;color:var(--vino)}
+.s1{border-top:8px solid var(--ama)} .s1 .bars i:nth-child(1){background:var(--ama)}
+.s2{border-top:8px solid var(--vino-2)} .s2 .bars i:nth-child(-n+2){background:var(--vino-2)}
+.s3{border-top:8px solid var(--vino)} .s3 .bars i{background:var(--vino)}
+
+/* CLASS STRUCTURE BAR */
+.timebar{display:flex;border-radius:16px;overflow:hidden;margin-top:30px;box-shadow:var(--sh);background:#fff}
+.timebar div{padding:16px 14px;font-size:14px;line-height:1.3;min-width:0}
+.timebar b{display:block;font-size:20px;font-family:Fraunces,serif}
+.tb1{flex:10;background:var(--ama-soft)}.tb2{flex:25;background:var(--ama)}.tb3{flex:40;background:var(--vino);color:#fff}.tb4{flex:15;background:var(--vino-soft)}
+
+/* VS */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+.tool{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+.tool h3{font-size:26px;display:flex;align-items:center;gap:10px}
+.tool ul{padding-left:20px;margin:14px 0 0}
+.tool li{margin:6px 0}
+.dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 16px "DM Sans"}
+.vsmid{display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:28px;color:var(--vino)}
+.vsnote{margin-top:18px;background:var(--ama-soft);border-radius:16px;padding:16px 20px;font-weight:500}
+
+/* FORMULA */
+.formula{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fpart{border-radius:20px;padding:22px;position:relative}
+.fpart .n{font:800 46px/1 Fraunces,serif;opacity:.25;position:absolute;right:16px;top:10px}
+.fpart h3{font-size:22px}
+.fpart p{margin:8px 0 0;font-size:15px}
+.f1{background:var(--ama)}.f2{background:var(--vino);color:#fff}.f3{background:var(--vino-soft)}.f4{background:#fff;border:2px dashed var(--vino)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.ex{border-radius:20px;padding:22px;background:#fff;box-shadow:var(--sh)}
+.ex .tag{display:inline-block;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.bad .tag{background:#fde2e2;color:#b3261e}.good .tag{background:var(--verde-soft);color:var(--verde)}
+.ex q{display:block;font-size:17px;quotes:none}
+.ex .why{margin-top:10px;color:var(--mute);font-size:14px}
+.good q .h1{background:var(--ama-soft)}.good q .h2{background:var(--vino-soft)}.good q .h3{background:#f3ecff}.good q .h4{background:var(--cielo)}
+.good q span{border-radius:5px;padding:0 3px}
+
+/* LEVELS */
+.level{scroll-margin-top:70px}
+.lvhead{display:flex;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+.lvbadge{font:800 15px "DM Sans";text-transform:uppercase;letter-spacing:.1em;padding:8px 16px;border-radius:99px}
+.lvhead h2{font-size:clamp(32px,4.2vw,46px)}
+.lvhead p{flex-basis:100%;color:var(--mute);margin:0;font-size:18px;max-width:700px}
+.lv1 .lvbadge{background:var(--ama)}
+.lv2{background:linear-gradient(180deg,var(--crema),#fff3f6 20%,#fff3f6 80%,var(--crema))}
+.lv2 .lvbadge{background:var(--vino-2);color:#fff}
+.lv3 .lvbadge{background:var(--vino);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.ctop{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:800 24px Fraunces,serif}
+.lv1 .num{background:var(--ama)}.lv2 .num{background:var(--vino-2);color:#fff}.lv3 .num{background:var(--vino);color:#fff}
+.card h3{font-size:23px}
+.card .obj{margin:4px 0 0;color:var(--mute);font-size:15px}
+.icon{font-size:26px;margin-left:auto}
+.card ul.learn{list-style:none;padding:0;margin:18px 0 0}
+.card ul.learn li{padding-left:28px;position:relative;margin:7px 0;font-size:15.5px}
+.card ul.learn li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:4px;transform:rotate(45deg)}
+.lv1 ul.learn li::before{background:var(--ama)}.lv2 ul.learn li::before{background:var(--vino-2)}.lv3 ul.learn li::before{background:var(--vino)}
+.prompt{margin-top:18px;background:var(--crema);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;position:relative}
+.prompt .pl{font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--vino);display:flex;align-items:center;gap:6px}
+.prompt p{margin:6px 0 0;font-size:15.5px;font-style:italic}
+.copy{position:absolute;right:12px;top:10px;border:0;background:var(--ama-soft);color:var(--vino);font:700 12px "DM Sans";padding:5px 10px;border-radius:99px;cursor:pointer}
+.copy:hover{background:var(--ama)}
+.doit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.doit div{border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.doit b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.pr{background:var(--verde-soft)}.pr b{color:var(--verde)}
+.tk{background:var(--cielo)}.tk b{color:var(--azul)}
+.final{margin-top:22px;border-radius:var(--r);padding:22px 26px;display:flex;gap:16px;align-items:center;font-size:16px}
+.final .t{font:800 14px "DM Sans";text-transform:uppercase;letter-spacing:.08em;flex:none;padding:8px 12px;border-radius:12px}
+.lv1 .final{background:var(--ama-soft)}.lv1 .final .t{background:var(--ama)}
+.lv2 .final{background:var(--vino-soft)}.lv2 .final .t{background:var(--vino-2);color:#fff}
+.lv3 .final{background:var(--vino);color:#fff}.lv3 .final .t{background:var(--ama);color:var(--ink)}
+
+/* TOOLS */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{background:#fff;border-radius:18px;padding:20px;box-shadow:var(--sh);display:flex;gap:14px;align-items:flex-start}
+.tcard .e{font-size:28px;width:52px;height:52px;flex:none;border-radius:14px;background:var(--ama-soft);display:grid;place-items:center}
+.tcard h3{font:700 18px "DM Sans"}
+.tcard p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.tcard .cls{font-size:12px;font-weight:700;color:var(--vino);margin-top:6px}
+
+/* TIPS */
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tip{border-radius:20px;padding:22px;background:#fff;border:2px solid var(--line)}
+.tip .e{font-size:30px}
+.tip h3{font:700 18px "DM Sans";margin:10px 0 6px}
+.tip p{margin:0;font-size:15px;color:var(--mute)}
+
+/* CTA */
+.cta{background:var(--vino);color:#fff;border-radius:32px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(30px,4vw,46px)}
+.cta p{opacity:.85;font-size:18px;max-width:560px;margin:14px auto 26px}
+.cta .btn{background:var(--ama);color:var(--ink)}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;background:rgba(246,196,55,.18)}
+.cta::before{width:240px;height:240px;left:-70px;top:-90px}.cta::after{width:180px;height:180px;right:-40px;bottom:-70px}
+footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.typing i{animation:none}}
+
+@media (max-width:900px){
+  .hero .wrap,.grid,.compare{grid-template-columns:1fr}
+  .path,.tools{grid-template-columns:1fr}
+  .formula,.tips{grid-template-columns:1fr 1fr}
+  .vs{grid-template-columns:1fr}.vsmid{padding:4px 0}
+  .chatart{max-width:420px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .formula,.tips,.doit{grid-template-columns:1fr}
+  .timebar{flex-direction:column}
+  .pills a{padding:6px 10px;font-size:13px}
+  .logo{font-size:17px}
+  .final{flex-direction:column;align-items:flex-start}
+  section{padding:54px 0}
+  .card,.step,.tool{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span>✦</span>IA sin miedo</a>
+    <div class="pills">
+      <a href="#ruta">La ruta</a>
+      <a href="#basico">Básico</a>
+      <a href="#intermedio">Intermedio</a>
+      <a href="#avanzado">Avanzado</a>
+      <a href="#herramientas">Herramientas</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Programa · Claude + ChatGPT</span>
+      <h1 style="margin-top:14px">IA sin miedo <em>(y sin volverte robot)</em></h1>
+      <p class="lead">De “no sé ni qué preguntarle” a tener tu propio asistente trabajando para ti. Paso a paso, con ejemplos de la vida real.</p>
+      <div class="chips">
+        <span class="chip"><b>12</b> clases</span>
+        <span class="chip"><b>3</b> niveles</span>
+        <span class="chip"><b>90</b> min cada una</span>
+        <span class="chip">Práctica en <b>tu</b> proyecto</span>
+      </div>
+      <div class="btns">
+        <a class="btn vino" href="#ruta">Ver el programa ↓</a>
+        <a class="btn line" href="https://wa.me/51970455039?text=Hola%20Yngrid%2C%20quiero%20info%20del%20curso%20de%20IA" target="_blank" rel="noopener">Quiero inscribirme</a>
+      </div>
+    </div>
+    <div class="chatart reveal" aria-hidden="true">
+      <svg class="spark" viewBox="0 0 64 64"><path d="M32 4c2 14 8 20 22 22-14 2-20 8-22 22-2-14-8-20-22-22 14-2 20-8 22-22z" fill="#f6c437"/><path d="M52 40c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="#9c2b50"/></svg>
+      <div class="bubble you"><small>Tú</small>Hazme un post para mi negocio</div>
+      <div class="bubble ai"><small>La IA</small>¡Claro! “Descubre la magia de nuestro increíble negocio ✨🚀”</div>
+      <div class="bubble you"><small>Tú</small>…eso lo escribió un robot 😅</div>
+      <div class="bubble ai"><small>La IA, después del curso</small>Te dejo 3 opciones con tu tono, para mamás de Miraflores, que terminen pidiendo por WhatsApp 👇</div>
+      <div class="bubble ai" style="width:80px"><span class="typing"><i></i><i></i><i></i></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="ruta">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">La ruta</span>
+      <h2>Tres niveles, como subir una escalera</h2>
+      <p>Cada nivel tiene 4 clases. Puedes entrar desde el inicio o saltar al nivel que te toca.</p>
+    </div>
+    <div class="path">
+      <a class="step s1 reveal" href="#basico">
+        <div class="lvl"><span class="bars"><i></i><i></i><i></i></span>Nivel 1 · Clases 1–4</div>
+        <h3>Básico</h3>
+        <p><b>Perderle el miedo.</b> Conversar con la IA, pedir bien y usarla en tu día a día.</p>
+        <div class="cl">Ver clases →</div>
+      </a>
+      <a class="step s2 reveal" href="#intermedio">
+        <div class="lvl"><span class="bars"><i></i><i></i><i></i></span>Nivel 2 · Clases 5–8</div>
+        <h3>Intermedio</h3>
+        <p><b>Trabajar con la IA.</b> Que conozca tu negocio, investigar con criterio y crear contenido con tu voz.</p>
+        <div class="cl">Ver clases →</div>
+      </a>
+      <a class="step s3 reveal" href="#avanzado">
+        <div class="lvl"><span class="bars"><i></i><i></i><i></i></span>Nivel 3 · Clases 9–12</div>
+        <h3>Avanzado</h3>
+        <p><b>Construir con la IA.</b> Crear herramientas, conectarla a tus apps y automatizar.</p>
+        <div class="cl">Ver clases →</div>
+      </a>
+    </div>
+
+    <div class="head reveal" style="margin:56px 0 0">
+      <h3 style="font-size:26px">Así es cada clase de 90 minutos</h3>
+    </div>
+    <div class="timebar reveal">
+      <div class="tb1"><b>10’</b>Repaso</div>
+      <div class="tb2"><b>25’</b>Lo nuevo, en vivo</div>
+      <div class="tb3"><b>40’</b>Lo haces tú, en tu cuenta</div>
+      <div class="tb4"><b>15’</b>Dudas y tarea</div>
+    </div>
+    <p style="color:var(--mute);margin-top:12px;font-size:15px">Casi la mitad de la clase es práctica. Aquí no se viene a tomar apuntes: se viene a hacer.</p>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Los protagonistas</span>
+      <h2>Claude y ChatGPT: primos, no gemelos</h2>
+      <p>Los dos conversan, escriben, leen archivos y buscan en internet. Cada uno tiene su “personalidad”, y en el curso los usamos lado a lado.</p>
+    </div>
+    <div class="vs">
+      <div class="tool reveal">
+        <h3><span class="dot" style="background:#d97757">C</span>Claude</h3>
+        <p style="color:var(--mute);margin:6px 0 0">Hecho por Anthropic</p>
+        <ul>
+          <li>Brilla escribiendo textos largos y con matices</li>
+          <li>Muy bueno analizando documentos</li>
+          <li>Crea documentos, presentaciones y mini apps</li>
+          <li>Se conecta con Gmail, Drive, Canva y más</li>
+        </ul>
+      </div>
+      <div class="vsmid">&amp;</div>
+      <div class="tool reveal">
+        <h3><span class="dot" style="background:#10a37f">G</span>ChatGPT</h3>
+        <p style="color:var(--mute);margin:6px 0 0">Hecho por OpenAI</p>
+        <ul>
+          <li>Genera imágenes desde el mismo chat</li>
+          <li>Modo voz muy fluido para conversar</li>
+          <li>GPTs: asistentes a medida que puedes compartir</li>
+          <li>Enorme comunidad y muchos tutoriales</li>
+        </ul>
+      </div>
+    </div>
+    <div class="vsnote reveal">💡 La regla de oro del curso: si una respuesta no te convence, pregúntale lo mismo al otro. Comparar te enseña más que cualquier teoría.</div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">El secreto mejor guardado</span>
+      <h2>La fórmula del buen prompt</h2>
+      <p>Un “prompt” es lo que le escribes a la IA. Si le hablas como a un practicante nuevo que no te conoce, te va a ir bien.</p>
+    </div>
+    <div class="formula">
+      <div class="fpart f1 reveal"><span class="n">1</span><h3>¿Qué quiero?</h3><p>La tarea concreta: un post, un correo, un resumen.</p></div>
+      <div class="fpart f2 reveal"><span class="n">2</span><h3>¿Para quién?</h3><p>Tu público: mamás, jóvenes, empresas, tu jefa.</p></div>
+      <div class="fpart f3 reveal"><span class="n">3</span><h3>¿Para qué?</h3><p>Qué quieres lograr: que compren, que entiendan, que respondan.</p></div>
+      <div class="fpart f4 reveal"><span class="n">4</span><h3>¿Cómo?</h3><p>Largo, tono, formato. “Corto, cercano, con humor”.</p></div>
+    </div>
+    <div class="compare">
+      <div class="ex bad reveal">
+        <span class="tag">✗ Prompt flojo</span>
+        <q>Hazme un post de mi negocio.</q>
+        <div class="why">Resultado: algo genérico que podría ser de cualquier negocio del planeta.</div>
+      </div>
+      <div class="ex good reveal">
+        <span class="tag">✓ Prompt chévere</span>
+        <q><span class="h1">Escribe un post de Instagram para mi pastelería en Miraflores.</span> <span class="h2">Es para mamás que buscan tortas de cumpleaños.</span> <span class="h3">Quiero que pidan por WhatsApp.</span> <span class="h4">Tono cercano, con un toque de humor, máximo 80 palabras y 3 hashtags.</span></q>
+        <div class="why">Resultado: un texto que suena a ti y que sí vende. Mismos 10 segundos, otro nivel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="level lv1" id="basico">
+  <div class="wrap">
+    <div class="lvhead reveal">
+      <span class="lvbadge">Nivel 1 · Básico</span>
+      <h2>Perderle el miedo</h2>
+      <p>Al terminar, conversas con Claude y ChatGPT con soltura, sabes pedir lo que quieres y los usas para cosas reales de tu semana.</p>
+    </div>
+    <div class="grid" data-level="1"></div>
+    <div class="final reveal"><span class="t">Reto del nivel</span><span>Resolver un problema real de tu vida o trabajo usando todo lo aprendido. Lo presentas en 3 minutos.</span></div>
+  </div>
+</section>
+
+<section class="level lv2" id="intermedio">
+  <div class="wrap">
+    <div class="lvhead reveal">
+      <span class="lvbadge">Nivel 2 · Intermedio</span>
+      <h2>Trabajar con la IA</h2>
+      <p>Al terminar, la IA ya conoce tu negocio, investigas con criterio y produces contenido que suena a ti, no a robot.</p>
+    </div>
+    <div class="grid" data-level="2"></div>
+    <div class="final reveal"><span class="t">Reto del nivel</span><span>Presentar una semana completa de contenido para tu proyecto y recibir devolución del grupo.</span></div>
+  </div>
+</section>
+
+<section class="level lv3" id="avanzado">
+  <div class="wrap">
+    <div class="lvhead reveal">
+      <span class="lvbadge">Nivel 3 · Avanzado</span>
+      <h2>Construir con la IA</h2>
+      <p>Al terminar, creas tus propias herramientas, conectas la IA con tus apps y automatizas lo que antes te comía horas.</p>
+    </div>
+    <div class="grid" data-level="3"></div>
+    <div class="final reveal"><span class="t">Proyecto final</span><span>Un sistema de IA aplicado a tu trabajo: un asistente + una conexión o automatización + un resultado que puedas medir (horas ahorradas, clientes atendidos, contenido publicado).</span></div>
+  </div>
+</section>
+
+<section id="herramientas">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">El equipo de apoyo</span>
+      <h2>Herramientas que también vas a tocar</h2>
+      <p>Claude y ChatGPT son el centro. Estas aparecen como invitadas en clases puntuales.</p>
+    </div>
+    <div class="tools">
+      <div class="tcard reveal"><span class="e">🔎</span><div><h3>Perplexity</h3><p>Búsquedas rápidas con sus fuentes a la vista.</p><div class="cls">Clase 7</div></div></div>
+      <div class="tcard reveal"><span class="e">📓</span><div><h3>NotebookLM</h3><p>Estudiar y resumir tus propios documentos.</p><div class="cls">Clase 7</div></div></div>
+      <div class="tcard reveal"><span class="e">🎨</span><div><h3>Canva con IA</h3><p>Diseños para redes, y conectado a Claude.</p><div class="cls">Clases 8 y 10</div></div></div>
+      <div class="tcard reveal"><span class="e">🎬</span><div><h3>CapCut</h3><p>Editar reels y videos para redes.</p><div class="cls">Clase 8</div></div></div>
+      <div class="tcard reveal"><span class="e">📬</span><div><h3>Gmail, Drive y Calendar</h3><p>Que la IA trabaje con tu correo, archivos y agenda.</p><div class="cls">Clase 10</div></div></div>
+      <div class="tcard reveal"><span class="e">⚙️</span><div><h3>Zapier o Make</h3><p>Unir apps para que las cosas pasen solas.</p><div class="cls">Clase 12</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Antes de empezar</span>
+      <h2>Lo que necesitas (spoiler: poco)</h2>
+    </div>
+    <div class="tips">
+      <div class="tip reveal"><div class="e">💻</div><h3>Compu o celular</h3><p>Con internet. Si tienes las dos, mejor.</p></div>
+      <div class="tip reveal"><div class="e">🔑</div><h3>Dos cuentas gratis</h3><p>Una en Claude y otra en ChatGPT. Las creamos juntos en la clase 1.</p></div>
+      <div class="tip reveal"><div class="e">🌱</div><h3>Un proyecto tuyo</h3><p>Tu negocio, tu trabajo o esa idea que tienes guardada. Todo se practica sobre él.</p></div>
+      <div class="tip reveal"><div class="e">🔒</div><h3>Un poquito de cuidado</h3><p>Nunca le pases contraseñas, números de tarjeta ni datos privados de tus clientes.</p></div>
+    </div>
+    <p style="color:var(--mute);font-size:15px;margin-top:18px">Algunas funciones del nivel avanzado (Proyectos, conectores, agentes, GPTs propios) pueden requerir plan pago. Te aviso antes para que decidas con calma.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>¿Lista o listo para perderle el miedo?</h2>
+      <p>Escríbeme por WhatsApp y te cuento fechas, horarios y cómo inscribirte.</p>
+      <a class="btn" href="https://wa.me/51970455039?text=Hola%20Yngrid%2C%20quiero%20info%20del%20curso%20de%20IA" target="_blank" rel="noopener">Escribir por WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Programa diseñado y facilitado por <a href="../">Yngrid Avellaneda</a> · Lima, Perú
+</footer>
+
+<script>
+const CLASES = [
+ {n:1,l:1,i:"👋",t:"Qué es la IA y primeros pasos",o:"Entender qué es y abrir tu primera conversación.",
+  a:["Qué es (y qué no es) la IA: predice texto, no “piensa” como una persona","Claude vs ChatGPT: en qué se parecen y en qué destaca cada uno","Crear tus cuentas y recorrer la app en compu y celular","Chat nuevo vs seguir en el mismo; editar y regenerar respuestas","Qué datos nunca compartir"],
+  e:"Explícame qué es la inflación como si tuviera 10 años, con un ejemplo de la bodega de la esquina.",
+  p:"Hacer la misma pregunta a los dos y comparar respuestas en voz alta.",k:"Usar cada IA 3 veces en la semana para algo real y anotar qué sirvió."},
+ {n:2,l:1,i:"✍️",t:"El arte de preguntar",o:"Escribir instrucciones claras que den buenas respuestas a la primera.",
+  a:["Por qué “hazme un post” da resultados genéricos","La fórmula: qué + para quién + para qué + cómo","Iterar: “más corto”, “más cálido”, “en lista”, en vez de empezar de cero","Pedirle a la IA que te haga preguntas antes de responder"],
+  e:"Quiero organizar el cumpleaños de mi mamá. Antes de proponerme nada, hazme 5 preguntas para entender qué necesito.",
+  p:"Transformar 5 prompts flojos en prompts completos y comparar resultados.",k:"Armar tu “libreta de prompts” con los 5 que mejor funcionaron."},
+ {n:3,l:1,i:"🗓️",t:"IA para el día a día",o:"Ahorrar tiempo en escribir y organizar.",
+  a:["Responder correos y mensajes de WhatsApp con el tono correcto","Resumir textos largos y sacar las ideas clave","Organizar la semana y tus pendientes","Traducir y corregir sin perder tu voz","Lluvia de ideas: nombres, regalos, menús, actividades"],
+  e:"Un cliente me escribió molesto porque su pedido llegó tarde [pego el mensaje]. Ayúdame a responderle disculpándome sin sonar robótica y ofreciéndole 10% en su próxima compra.",
+  p:"Resolver 3 tareas reales que tú misma traes a la clase.",k:"Delegar una tarea repetitiva de tu semana y medir cuánto tiempo ahorraste."},
+ {n:4,l:1,i:"📸",t:"Archivos, fotos y voz",o:"Trabajar con algo más que texto.",
+  a:["Subir PDF, Word y Excel para pedir resúmenes o tablas","Fotos: leer una boleta, un menú, una pizarra o una captura","Crear imágenes con ChatGPT","Modo voz: practicar idiomas o pensar en voz alta","La IA se equivoca (“alucina”): siempre revisa los datos importantes"],
+  e:"Te paso la foto de esta boleta. Conviértela en una tabla con producto, cantidad y precio, y suma el total.",
+  p:"Subir un documento tuyo y sacar de él un resumen, una tabla y 5 preguntas.",k:"Usar el modo voz 10 minutos para preparar una conversación difícil."},
+ {n:5,l:2,i:"🎯",t:"Prompts avanzados",o:"Las técnicas que separan un resultado promedio de uno profesional.",
+  a:["Darle un rol y todo el contexto","Mostrarle ejemplos de lo que quieres (y de lo que no)","Pedir formatos: tabla, pasos, guion, checklist","Dividir tareas grandes en pasos","Pedirle que critique y mejore su propia respuesta"],
+  e:"Actúa como editora de una revista de bienestar. Te paso 2 textos míos para que veas mi estilo [pego]. Escribe la invitación a mi taller con ese mismo estilo. Luego critícala como lo haría una lectora exigente y mejórala.",
+  p:"Construir una plantilla de prompt reutilizable para una tarea que haces seguido.",k:"Probar la plantilla en Claude y ChatGPT y quedarte con la mejor."},
+ {n:6,l:2,i:"🧠",t:"Proyectos, instrucciones y memoria",o:"Que la IA ya “conozca” tu negocio sin explicarlo cada vez.",
+  a:["Instrucciones personalizadas en ChatGPT y preferencias en Claude","Proyectos: subir tu info de referencia (marca, servicios, precios, tono)","Memoria: qué recuerda, cómo verla, editarla o borrarla","Armar tu “documento de contexto”"],
+  e:"Mi negocio: pastelería artesanal en Lima. Mis clientes: mamás de 30 a 45 años. Mi tono: cálido y con humor. Nunca uses: “increíble”, “mágico”, emojis de cohete. Usa esto en todo lo que escribas para mí.",
+  p:"Crear un Proyecto con tu documento de contexto y comparar respuestas con y sin él.",k:"Usar ese Proyecto toda la semana para tareas reales."},
+ {n:7,l:2,i:"🔍",t:"Investigar y verificar",o:"Buscar información actual y saber cuándo confiar.",
+  a:["Búsqueda web e investigación profunda en Claude y ChatGPT","Abrir las fuentes y contrastarlas","Detectar datos inventados, citas falsas y cifras sin fuente","Perplexity y NotebookLM como apoyo","Subir un Excel y pedir gráficos y conclusiones"],
+  e:"Busca precios actuales de clases de yoga en Miraflores y Barranco. Dame 5 opciones en tabla, con el link de cada fuente, y dime qué datos no pudiste confirmar.",
+  p:"Investigar a tu competencia y verificar 3 datos clave.",k:"Un informe de una página con fuentes revisadas."},
+ {n:8,l:2,i:"📱",t:"Contenido y marketing",o:"Crear contenido que suene humano y propio.",
+  a:["Definir tu voz de marca y enseñársela con ejemplos","Calendario mensual, ideas y ganchos","Copys para Instagram, TikTok, correos y productos","Guiones para reels + tips de edición en CapCut","Imágenes con IA y cómo pedirlas bien","Ética: transparencia y no copiar a otros creadores"],
+  e:"Con mi voz de marca, arma un calendario de 7 días para TikTok: día, idea, gancho para los primeros 3 segundos y texto en pantalla.",
+  p:"Producir una semana completa de contenido para tu proyecto.",k:"Publicar al menos 2 piezas y ver cómo responde tu público."},
+ {n:9,l:3,i:"🛠️",t:"Crear sin programar",o:"Pasar de conversar a producir cosas terminadas.",
+  a:["Artefactos en Claude y Canvas en ChatGPT","Documentos, presentaciones y hojas de cálculo editables","Una mini app o calculadora, solo describiéndola","Pedir cambios a algo ya creado","Compartir y exportar: PDF, Word, PowerPoint, link"],
+  e:"Créame una calculadora donde pongo el número de invitados y me dice cuántos kilos de torta, bocaditos y litros de bebida necesito, con colores vinotinto y amarillo.",
+  p:"Crear una herramienta útil para tu negocio y compartirla con el grupo.",k:"Mejorarla con al menos 3 rondas de cambios."},
+ {n:10,l:3,i:"🔌",t:"Conecta la IA con tus apps",o:"Que la IA trabaje con tu correo, archivos y agenda.",
+  a:["Qué son los conectores, sin tecnicismos","Gmail y Calendar: resumir, preparar borradores, agendar","Drive: buscar y analizar tus documentos","Canva: diseñar desde la conversación","Seguridad: qué permisos dar y revisar antes de enviar"],
+  e:"Revisa mis correos de esta semana, dime cuáles necesitan respuesta urgente y prepárame borradores. No envíes nada sin que yo lo apruebe.",
+  p:"Conectar al menos una app y resolver una tarea real con ella.",k:"Documentar un flujo semanal que ahora haces con la IA conectada."},
+ {n:11,l:3,i:"🤖",t:"Tu asistente a medida",o:"Convertir lo que repites en un asistente reutilizable.",
+  a:["GPTs personalizados en ChatGPT","Skills en Claude: procedimientos que sigue siempre igual","Diseñarlo: qué hace, qué no, con qué tono, qué pregunta primero","Probarlo con casos difíciles y ajustar"],
+  e:"Eres el asistente de reservas de mi estudio. Siempre pides nombre, fecha y servicio. Nunca das precios sin confirmar. Si no sabes algo, derivas a mi WhatsApp con amabilidad.",
+  p:"Construir un GPT o una Skill para una tarea que haces seguido.",k:"Que otra persona lo use y te dé su opinión."},
+ {n:12,l:3,i:"🚀",t:"Agentes y automatización",o:"Delegar tareas de varios pasos y cerrar con tu proyecto final.",
+  a:["Qué es un agente: la IA que planifica y ejecuta sola","Modo agente de ChatGPT y Claude navegando la web","Tareas programadas: resúmenes, recordatorios, reportes","Zapier o Make para unir apps","Para ir más allá: Claude Code y cómo mantenerte al día"],
+  e:"Cada lunes a las 8 a. m., revisa mi agenda de la semana y mándame un resumen con lo más importante y lo que tengo que preparar.",
+  p:"Montar una automatización real de tu trabajo.",k:"Preparar la presentación de tu proyecto final."}
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.querySelectorAll(".grid[data-level]").forEach(g=>{
+  const lv=+g.dataset.level;
+  g.innerHTML=CLASES.filter(c=>c.l===lv).map(c=>`
+   <article class="card reveal">
+     <div class="ctop">
+       <div class="num">${c.n}</div>
+       <div><h3>${esc(c.t)}</h3><p class="obj">${esc(c.o)}</p></div>
+       <span class="icon" aria-hidden="true">${c.i}</span>
+     </div>
+     <ul class="learn">${c.a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+     <div class="prompt">
+       <div class="pl">💬 Ejemplo para copiar</div>
+       <button class="copy" type="button">Copiar</button>
+       <p>${esc(c.e)}</p>
+     </div>
+     <div class="doit">
+       <div class="pr"><b>En clase</b>${esc(c.p)}</div>
+       <div class="tk"><b>Tarea</b>${esc(c.k)}</div>
+     </div>
+   </article>`).join("");
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".copy"); if(!b) return;
+  const txt=b.nextElementSibling.textContent;
+  const done=()=>{b.textContent="¡Copiado!";setTimeout(()=>b.textContent="Copiar",1500)};
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done,done); else done();
+});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
