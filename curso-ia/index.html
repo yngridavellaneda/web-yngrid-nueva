@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IA sin miedo · Claude y ChatGPT en 12 clases · Yngrid Avellaneda</title>
-<meta name="description" content="Programa de 12 clases para aprender a usar Claude y ChatGPT: 4 básicas, 4 intermedias y 4 avanzadas, con ejemplos claros y práctica real.">
-<meta property="og:title" content="IA sin miedo · Claude y ChatGPT en 12 clases">
-<meta property="og:description" content="De “no sé ni qué preguntarle” a tener tu propio asistente. 3 niveles, 12 clases, ejemplos reales.">
+<title>IA sin miedo · Claude y ChatGPT en 13 clases · Yngrid Avellaneda</title>
+<meta name="description" content="Programa de 13 clases para aprender a usar Claude y ChatGPT: 4 básicas, 4 intermedias y 5 avanzadas, incluida la conexión con APIMart, con ejemplos claros y práctica real.">
+<meta property="og:title" content="IA sin miedo · Claude y ChatGPT en 13 clases">
+<meta property="og:description" content="De “no sé ni qué preguntarle” a tener tu propio asistente. 3 niveles, 13 clases, ejemplos reales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -129,6 +129,7 @@ section{padding:70px 0}
 .lv2 .lvbadge{background:var(--vino-2);color:#fff}
 .lv3 .lvbadge{background:var(--vino);color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid .card:last-child:nth-child(odd){grid-column:1/-1}
 .card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh);display:flex;flex-direction:column}
 .ctop{display:flex;gap:14px;align-items:flex-start}
 .num{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:800 24px Fraunces,serif}
@@ -226,7 +227,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
       <h1 style="margin-top:14px">IA sin miedo <em>(y sin volverte robot)</em></h1>
       <p class="lead">De “no sé ni qué preguntarle” a tener tu propio asistente trabajando para ti. Paso a paso, con ejemplos de la vida real.</p>
       <div class="chips">
-        <span class="chip"><b>12</b> clases</span>
+        <span class="chip"><b>13</b> clases</span>
         <span class="chip"><b>3</b> niveles</span>
         <span class="chip"><b>90</b> min cada una</span>
         <span class="chip">Práctica en <b>tu</b> proyecto</span>
@@ -252,7 +253,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
     <div class="head reveal">
       <span class="eyebrow">La ruta</span>
       <h2>Tres niveles, como subir una escalera</h2>
-      <p>Cada nivel tiene 4 clases. Puedes entrar desde el inicio o saltar al nivel que te toca.</p>
+      <p>Básico e intermedio tienen 4 clases cada uno; avanzado tiene 5. Puedes entrar desde el inicio o saltar al nivel que te toca.</p>
     </div>
     <div class="path">
       <a class="step s1 reveal" href="#basico">
@@ -268,9 +269,9 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
         <div class="cl">Ver clases →</div>
       </a>
       <a class="step s3 reveal" href="#avanzado">
-        <div class="lvl"><span class="bars"><i></i><i></i><i></i></span>Nivel 3 · Clases 9–12</div>
+        <div class="lvl"><span class="bars"><i></i><i></i><i></i></span>Nivel 3 · Clases 9–13</div>
         <h3>Avanzado</h3>
-        <p><b>Construir con la IA.</b> Crear herramientas, conectarla a tus apps y automatizar.</p>
+        <p><b>Construir con la IA.</b> Crear herramientas, conectarla a tus apps, generar imagen y video con APIMart y automatizar.</p>
         <div class="cl">Ver clases →</div>
       </a>
     </div>
@@ -379,7 +380,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
     <div class="lvhead reveal">
       <span class="lvbadge">Nivel 3 · Avanzado</span>
       <h2>Construir con la IA</h2>
-      <p>Al terminar, creas tus propias herramientas, conectas la IA con tus apps y automatizas lo que antes te comía horas.</p>
+      <p>Al terminar, creas tus propias herramientas, conectas la IA con tus apps, produces imagen y video con APIMart y automatizas lo que antes te comía horas.</p>
     </div>
     <div class="grid" data-level="3"></div>
     <div class="final reveal"><span class="t">Proyecto final</span><span>Un sistema de IA aplicado a tu trabajo: un asistente + una conexión o automatización + un resultado que puedas medir (horas ahorradas, clientes atendidos, contenido publicado).</span></div>
@@ -399,7 +400,8 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
       <div class="tcard reveal"><span class="e">🎨</span><div><h3>Canva con IA</h3><p>Diseños para redes, y conectado a Claude.</p><div class="cls">Clases 8 y 10</div></div></div>
       <div class="tcard reveal"><span class="e">🎬</span><div><h3>CapCut</h3><p>Editar reels y videos para redes.</p><div class="cls">Clase 8</div></div></div>
       <div class="tcard reveal"><span class="e">📬</span><div><h3>Gmail, Drive y Calendar</h3><p>Que la IA trabaje con tu correo, archivos y agenda.</p><div class="cls">Clase 10</div></div></div>
-      <div class="tcard reveal"><span class="e">⚙️</span><div><h3>Zapier o Make</h3><p>Unir apps para que las cosas pasen solas.</p><div class="cls">Clase 12</div></div></div>
+      <div class="tcard reveal"><span class="e">🎞️</span><div><h3>APIMart</h3><p>Una sola clave para cientos de modelos de imagen y video, conectada a Claude.</p><div class="cls">Clase 12</div></div></div>
+      <div class="tcard reveal"><span class="e">⚙️</span><div><h3>Zapier o Make</h3><p>Unir apps para que las cosas pasen solas.</p><div class="cls">Clase 13</div></div></div>
     </div>
   </div>
 </section>
@@ -416,7 +418,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px}
       <div class="tip reveal"><div class="e">🌱</div><h3>Un proyecto tuyo</h3><p>Tu negocio, tu trabajo o esa idea que tienes guardada. Todo se practica sobre él.</p></div>
       <div class="tip reveal"><div class="e">🔒</div><h3>Un poquito de cuidado</h3><p>Nunca le pases contraseñas, números de tarjeta ni datos privados de tus clientes.</p></div>
     </div>
-    <p style="color:var(--mute);font-size:15px;margin-top:18px">Algunas funciones del nivel avanzado (Proyectos, conectores, agentes, GPTs propios) pueden requerir plan pago. Te aviso antes para que decidas con calma.</p>
+    <p style="color:var(--mute);font-size:15px;margin-top:18px">Algunas funciones del nivel avanzado (Proyectos, conectores, agentes, GPTs propios) pueden requerir plan pago, y APIMart funciona con saldo recargado: pagas solo lo que generas. Te aviso antes para que decidas con calma.</p>
   </div>
 </section>
 
@@ -480,7 +482,11 @@ const CLASES = [
   a:["GPTs personalizados en ChatGPT","Skills en Claude: procedimientos que sigue siempre igual","Diseñarlo: qué hace, qué no, con qué tono, qué pregunta primero","Probarlo con casos difíciles y ajustar"],
   e:"Eres el asistente de reservas de mi estudio. Siempre pides nombre, fecha y servicio. Nunca das precios sin confirmar. Si no sabes algo, derivas a mi WhatsApp con amabilidad.",
   p:"Construir un GPT o una Skill para una tarea que haces seguido.",k:"Que otra persona lo use y te dé su opinión."},
- {n:12,l:3,i:"🚀",t:"Agentes y automatización",o:"Delegar tareas de varios pasos y cerrar con tu proyecto final.",
+ {n:12,l:3,i:"🎞️",t:"APIMart: imagen y video desde Claude",o:"Conectar APIMart a Claude y producir imágenes y videos profesionales desde el chat.",
+  a:["Qué es una API, sin tecnicismos: el “mesero” que lleva tu pedido al modelo y te trae el resultado","Qué es APIMart: una sola cuenta y una sola clave para cientos de modelos de imagen, video, texto y música (Nano Banana, GPT Image, Kling, Veo, Seedance y más)","Crear tu cuenta, recargar saldo y sacar tu API key (se cuida como una contraseña)","Conectar APIMart a Claude con un conector personalizado para generar sin salir del chat","Flujo en dos pasos: primero la imagen, luego animarla como primer fotograma de un video","Costos: pagas por uso; calcular cuánto cuesta una campaña antes de lanzarla"],
+  e:"Con Nano Banana Pro, genera una foto de producto de mi vela aromática sobre una mesa de madera, luz suave de mañana, formato 4:5. Después anímala como primer fotograma de un video de 5 segundos con un movimiento lento de cámara hacia adelante.",
+  p:"Conectar tu APIMart a Claude y crear una imagen y un video de 5 segundos para tu marca.",k:"Producir una mini campaña de 3 imágenes y 1 video, y anotar cuánto costó."},
+ {n:13,l:3,i:"🚀",t:"Agentes y automatización",o:"Delegar tareas de varios pasos y cerrar con tu proyecto final.",
   a:["Qué es un agente: la IA que planifica y ejecuta sola","Modo agente de ChatGPT y Claude navegando la web","Tareas programadas: resúmenes, recordatorios, reportes","Zapier o Make para unir apps","Para ir más allá: Claude Code y cómo mantenerte al día"],
   e:"Cada lunes a las 8 a. m., revisa mi agenda de la semana y mándame un resumen con lo más importante y lo que tengo que preparar.",
   p:"Montar una automatización real de tu trabajo.",k:"Preparar la presentación de tu proyecto final."}
